@@ -1,0 +1,56 @@
+Hybrid Motif Mining Strategy
+----------------------------
+
+Objective:
+Combine the strengths of MCTS, Beam, and Greedy search to maximize exploration, quality, and speed in motif mining.
+
+Inputs:
+- G: Graph dataset
+- constraints: computational limits (e.g., time, memory)
+- k: number of top patterns to keep at each stage
+
+Output:
+- top_motifs: final set of discovered motifs
+
+Algorithm:
+
+1. Initialize:
+    top_motifs = []
+    resources_used = 0
+
+2. Early Stage (Exploration):
+    # Use MCTS to explore a wide variety of patterns
+    while resources_used < 30% of allowed constraints:
+        pattern = MCTS_search(G, constraints)
+        if pattern not in top_motifs:
+            top_motifs.append(pattern)
+        update resources_used
+
+3. Middle Stage (High-Quality Expansion):
+    # Use Beam search to focus on high-scoring motifs
+    while resources_used < 80% of allowed constraints:
+        candidates = Beam_search(top_motifs, G, k)
+        for cand in candidates:
+            if cand not in top_motifs:
+                top_motifs.append(cand)
+        update resources_used
+
+4. Final Stage (Speed):
+    # Use Greedy search to quickly finalize remaining motifs
+    while resources_used < 100% of allowed constraints:
+        pattern = Greedy_search(G)
+        if pattern not in top_motifs:
+            top_motifs.append(pattern)
+        update resources_used
+
+5. Post-processing:
+    # Optionally, rank motifs by score or relevance
+    top_motifs = sort_by_score(top_motifs)
+
+6. Return top_motifs
+
+Notes:
+- MCTS ensures diversity (exploration) in early stages.
+- Beam focuses on quality patterns in the middle.
+- Greedy quickly finalizes remaining motifs under tight resource limits.
+- The percentages (30%, 80%, 100%) can be adjusted based on runtime/memory profiling.

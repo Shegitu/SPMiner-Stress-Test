@@ -1,4 +1,0 @@
-Dataset,Strategy,Runtime(s),Memory(MB)
-facebook,MCTS,0.0025072097778320312,0.0008068084716796875
-facebook,Greedy,0.0,7.62939453125e-05
-facebook,Beam,0.0,7.43865966796875e-05
