@@ -1,4 +1,3 @@
-# convert_to_pkl.py
 import networkx as nx
 import pickle
 import os

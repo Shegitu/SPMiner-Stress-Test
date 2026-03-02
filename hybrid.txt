@@ -1,5 +1,4 @@
 Hybrid Motif Mining Strategy
-----------------------------
 
 Objective:
 Combine the strengths of MCTS, Beam, and Greedy search to maximize exploration, quality, and speed in motif mining.
